@@ -133,6 +133,7 @@ html {
   font-family: var(--ff-gordita);
   font-size: 10px;
   scroll-behavior: smooth;
+  overflow-x: hidden;
 }
 
 body {
@@ -164,7 +165,7 @@ body.active { overflow: hidden; }
 
 .container { 
   padding-inline: 15px;
-  overflow: hidden;
+  /* overflow-y: hidden; */
 }
 
 .shape { display: none; }
@@ -737,7 +738,13 @@ body.active { overflow: hidden; }
   margin-block-end: 55px;
 }
 
-.service-card .img { display: none; }
+.service-card .img {
+  display: none; 
+  min-width: 340px;
+  min-height: 380px;
+  max-width: 340px;
+  max-height: 380px;
+}
 
 .service-list > li:not(:last-child) { border-block-start: 1px solid var(--white_a9); }
 
@@ -812,7 +819,9 @@ body.active { overflow: hidden; }
 
 .portfolio-card .card-title:is(:hover, :focus) { text-decoration: underline; }
 
-
+/* .portfolio-card img { 
+  max-width: 5px;
+} */
 
 
 
@@ -1033,11 +1042,14 @@ body.active { overflow: hidden; }
    * PORTFOLIO
    */
 
-  .portfolio-list {
+ .portfolio-list {
     display: flex;
     column-gap: 30px;
   }
 
+  .portfolio-list > .wrapper {
+    flex: 1;
+  }
 
 
   /**
